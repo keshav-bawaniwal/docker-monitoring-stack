@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s      # how often Prometheus collects metrics
+  evaluation_interval: 5s  # how often it checks the alert rules
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: app
+    static_configs:
+      - targets: ["app:3000"]   # "app" is the service name in docker-compose.yml
